@@ -452,21 +452,22 @@ df_table_display["date"] = df_table_display["date"].dt.strftime("%Y-%m-%d %H:%M:
 st.dataframe(
     df_table_display,
     column_config={
-        "post_id": st.column_config.TextColumn("Post ID", width="small"),
-        "topic": st.column_config.TextColumn("Topic", width="small"),
-        "author": st.column_config.TextColumn("Author", width="small"),
+        "post_id": st.column_config.TextColumn("Post ID", width="medium"),
+        "topic": st.column_config.TextColumn("Topic", width="medium"),
+        "author": st.column_config.TextColumn("Author", width="medium"),
         "date": st.column_config.TextColumn("Timestamp", width="medium"),
         "text": st.column_config.TextColumn("Original Text", width="large"),
-        "likes": st.column_config.NumberColumn("Likes", format="%d"),
-        "retweets": st.column_config.NumberColumn("Retweets", format="%d"),
+        "likes": st.column_config.NumberColumn("Likes", width="small", format="%d"),
+        "retweets": st.column_config.NumberColumn("Retweets", width="small", format="%d"),
         "sentiment_score": st.column_config.ProgressColumn(
             "VADER Score", 
             help="Compound VADER score from -1.0 to 1.0",
+            width="medium",
             format="%.3f",
             min_value=-1.0,
             max_value=1.0
         ),
-        "sentiment_label": st.column_config.TextColumn("Classification", width="small")
+        "sentiment_label": st.column_config.TextColumn("Classification", width="medium")
     },
     use_container_width=True,
     hide_index=True
