@@ -99,7 +99,7 @@ def init_database_if_missing():
         # Fallback if raw posts is missing (generate it)
         if not os.path.exists(raw_posts_path):
             from scripts.generate_data import generate_synthetic_data
-            generate_synthetic_data(raw_posts_path, 2000)
+            generate_synthetic_data(raw_posts_path, 200)
             
         # Import and run cleaning, scoring, loading
         from scripts.clean_text import clean_dataset
@@ -142,12 +142,18 @@ st.sidebar.write("Refine your dashboard views using the options below:")
 min_date = df_all["date"].min().date()
 max_date = df_all["date"].max().date()
 
-start_date, end_date = st.sidebar.date_input(
+date_selection = st.sidebar.date_input(
     "Date Range",
     value=[min_date, max_date],
     min_value=min_date,
     max_value=max_date
 )
+
+if len(date_selection) == 2:
+    start_date, end_date = date_selection
+else:
+    start_date = date_selection[0]
+    end_date = date_selection[0]
 
 # Convert to datetime for filtering
 start_datetime = pd.to_datetime(start_date)
@@ -448,34 +454,23 @@ df_table_display = df_table[columns_to_show].copy()
 # Format date column for display
 df_table_display["date"] = df_table_display["date"].dt.strftime("%Y-%m-%d %H:%M:%S")
 
-# Format original text to fit nicely in the table without overflow
-df_table_display["text"] = df_table_display["text"].apply(
-    lambda x: (x[:75] + "...") if isinstance(x, str) and len(x) > 78 else x
-)
+# Rename columns to be human-readable and capitalized
+df_table_display.columns = [
+    "Post ID", "Topic", "Author", "Timestamp", "Original Text", 
+    "Likes", "Retweets", "VADER Score", "Classification"
+]
 
-# Show table
-st.dataframe(
-    df_table_display,
-    column_config={
-        "post_id": st.column_config.TextColumn("Post ID", width="medium"),
-        "topic": st.column_config.TextColumn("Topic", width="medium"),
-        "author": st.column_config.TextColumn("Author", width="medium"),
-        "date": st.column_config.TextColumn("Timestamp", width="medium"),
-        "text": st.column_config.TextColumn("Original Text", width="large"),
-        "likes": st.column_config.NumberColumn("Likes", width="small", format="%d"),
-        "retweets": st.column_config.NumberColumn("Retweets", width="small", format="%d"),
-        "sentiment_score": st.column_config.ProgressColumn(
-            "VADER Score", 
-            help="Compound VADER score from -1.0 to 1.0",
-            width="medium",
-            format="%.3f",
-            min_value=-1.0,
-            max_value=1.0
-        ),
-        "sentiment_label": st.column_config.TextColumn("Classification", width="medium")
-    },
-    use_container_width=True,
-    hide_index=True
-)
+# Convert dataframe to HTML to force text wrapping and prevent truncation
+html_table = df_table_display.to_html(index=False, classes="table table-striped", escape=True)
+
+# Inject custom CSS to prevent the date column (4th column) from wrapping
+st.markdown(f"""
+<style>
+    .table td:nth-child(4), .table th:nth-child(4) {{
+        white-space: nowrap;
+    }}
+</style>
+{html_table}
+""", unsafe_allow_html=True)
 
 st.markdown('<div class="footer">Pulse Sentiment Analytics Dashboard &copy; 2026. Built with Streamlit, Plotly, & SQLite.</div>', unsafe_allow_html=True)

@@ -1,19 +1,8 @@
-# Byte-compiled / optimized / DLL files
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-
-# Environments
-venv/
-env/
 .env
-
-# OS-specific files
+venv/
 .DS_Store
-Thumbs.db
-
-# Database & Generated data
-data/cleaned_posts.csv
-data/scored_posts.csv
+*.pyc
 data/sentiment.db
+data/*.csv
+.pytest_cache/

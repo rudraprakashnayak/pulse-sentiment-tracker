@@ -103,8 +103,19 @@ Open [http://localhost:8501](http://localhost:8501) in your browser to view the 
 
 ## 🌐 Live Deployment
 
+### Streamlit Community Cloud Deployment Steps
+To deploy this project for free on Streamlit Community Cloud, follow these exact steps:
+1. **Push to GitHub**: Ensure this repository is pushed to your GitHub account (already done).
+2. **Log In**: Go to [share.streamlit.io](https://share.streamlit.io/) and log in with your GitHub account.
+3. **Deploy New App**: Click the **New app** button. If prompted, authorize Streamlit to access your GitHub repositories.
+4. **Configure Deployment**: Fill in the deployment details:
+   - **Repository**: `rudraprakashnayak/pulse-sentiment-tracker` (or search for your repo)
+   - **Branch**: `main` (or `master`)
+   - **Main file path**: `app.py`
+5. **Launch**: Click **Deploy!** Streamlit will automatically install the dependencies from `requirements.txt` and launch the app.
+
 ### Live Demo Link
-🔗 [Streamlit Community Cloud Link (Placeholder)]
+🔗 [Pulse Sentiment Tracker Source Code](https://github.com/rudraprakashnayak/pulse-sentiment-tracker)
 
 ### App Screenshots
 *Placeholder for dashboard screenshots:*
