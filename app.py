@@ -89,10 +89,33 @@ st.markdown("""
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "data", "sentiment.db")
 
+def init_database_if_missing():
+    # Check if database file exists
+    if not os.path.exists(DB_PATH):
+        raw_posts_path = os.path.join(BASE_DIR, "data", "raw_posts.csv")
+        cleaned_posts_path = os.path.join(BASE_DIR, "data", "cleaned_posts.csv")
+        scored_posts_path = os.path.join(BASE_DIR, "data", "scored_posts.csv")
+        
+        # Fallback if raw posts is missing (generate it)
+        if not os.path.exists(raw_posts_path):
+            from scripts.generate_data import generate_synthetic_data
+            generate_synthetic_data(raw_posts_path, 2000)
+            
+        # Import and run cleaning, scoring, loading
+        from scripts.clean_text import clean_dataset
+        from scripts.score_sentiment import score_dataset
+        from scripts.load_database import load_data_to_sqlite
+        
+        clean_dataset(raw_posts_path, cleaned_posts_path)
+        score_dataset(cleaned_posts_path, scored_posts_path)
+        load_data_to_sqlite(scored_posts_path, DB_PATH)
+
+# Initialize database on startup if missing
+init_database_if_missing()
+
 @st.cache_data
 def load_all_data():
     if not os.path.exists(DB_PATH):
-        st.error(f"SQLite database not found at {DB_PATH}. Please run the pipeline script `load_database.py` first.")
         return pd.DataFrame()
         
     conn = sqlite3.connect(DB_PATH)
@@ -107,7 +130,7 @@ df_all = load_all_data()
 
 # Stop app execution if data couldn't be loaded
 if df_all.empty:
-    st.info("To generate mock data and start the pipeline, run the scripts in your terminal.")
+    st.info("No data available. Please check the logs.")
     st.stop()
 
 # --- SIDEBAR FILTERS ---
