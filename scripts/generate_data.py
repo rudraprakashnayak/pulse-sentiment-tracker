@@ -14,117 +14,117 @@ def generate_synthetic_data(output_path, num_rows=2000):
     content_templates = {
         "technology": {
             "Positive": [
-                "Absolutely love the new AI features in Python! 🚀 It makes coding so much faster.",
-                "The new developer tools are a game changer. Super smooth integration and performance! @github",
-                "Fascinating progress in quantum computing today. The future is arriving faster than we think! #tech #future",
-                "Just built my first Streamlit app and it was incredibly easy! Highly recommend for data scientists. 💻",
-                "Kudos to the team for the new open-source model release. The benchmarks are amazing! @huggingface #AI"
+                "Love the new AI features in Python! 🚀 #AI",
+                "New dev tools are a game changer! Super smooth. @github",
+                "Quantum computing progress is amazing. #tech #future",
+                "Built my first Streamlit app! Very easy. 💻",
+                "Amazing new open-source model release! @huggingface #AI"
             ],
             "Negative": [
-                "So frustrated with the new software update. It keeps crashing my server! 😡 #bug #techfail",
-                "The API documentation is completely outdated and useless. Spent hours debugging a simple issue.",
-                "Another data breach exposes millions of accounts. When will these tech companies take security seriously? @cybersecurity",
-                "The server latency is unacceptable today. Services are crawling. 📉 #devops",
-                "This new hardware is overpriced and underperforms. Don't waste your money. @reviewchannel"
+                "Software update keeps crashing my server! 😡 #bug",
+                "API documentation is outdated and useless.",
+                "Data breach exposes accounts. Secure your tech! @cyber",
+                "Server latency is unacceptable today. 📉 #devops",
+                "New hardware is overpriced and underperforms. #fail"
             ],
             "Neutral": [
-                "Comparing the memory usage of Python list vs generator for large datasets. Details: http://techblog.com/python-memory",
-                "Exploring the difference between SQL and NoSQL databases for web applications. #database",
-                "The tech conference schedule for next month has been finalized. @techconf",
-                "New framework released today with support for asynchronous operations. http://framework.org",
-                "A discussion on the transition from monolith to microservices architecture."
+                "Comparing Python list vs generator memory usage.",
+                "Exploring differences between SQL and NoSQL. #database",
+                "Tech conference schedule is finalized. @techconf",
+                "New framework with async support released.",
+                "Transitioning from monolith to microservices."
             ]
         },
         "sports": {
             "Positive": [
-                "What an unbelievable victory! 🏆 The team showed incredible character and spirit today.",
-                "That spectacular goal in the final minutes was pure genius! Worth watching on repeat. @striker #champions",
-                "Phenomenal athletic performance today. The hard work and training really paid off! 💪 #sports",
-                "So excited for the upcoming championship match! Both teams are in top form.",
-                "A brilliant win for the home team! The stadium atmosphere was absolutely electric. 🎉"
+                "Unbelievable victory! The team showed great spirit today. 🏆",
+                "Spectacular goal in the final minutes was pure genius! @striker",
+                "Phenomenal athletic performance today. 💪 #sports",
+                "Excited for the upcoming championship match!",
+                "Brilliant win for the home team! Great atmosphere. 🎉"
             ],
             "Negative": [
-                "A heartbreaking loss today. The defensive mistakes were painful to watch. 😢",
-                "The refereeing in this match was absolutely terrible. Unfair decisions cost us the game. @league #refereefail",
-                "Key player got injured in the first half. This is a massive blow to our championship hopes.",
-                "Extremely disappointing performance. The team looked lazy and completely lack luster today. @coach",
-                "We had so many chances to score but wasted all of them. Frustrating game. #disappointed"
+                "Heartbreaking loss today. The defense was painful to watch. 😢",
+                "Refereeing in this match was absolutely terrible. @league",
+                "Key player got injured in the first half.",
+                "Disappointing performance. The team looked lazy. @coach",
+                "We had chances but wasted all of them. Frustrating. #fail"
             ],
             "Neutral": [
-                "The team is resuming training sessions tomorrow ahead of the weekend match. http://sportsnews.com",
-                "Stat analysis: comparing the possession stats of both teams from last night's game. #sportsstats",
-                "The league announced new safety guidelines for the upcoming tournament.",
-                "Transfer rumors: several clubs are reportedly interested in signing the young midfielder. @transfers",
-                "Pre-match press conference scheduled for Thursday morning."
+                "The team is resuming training sessions tomorrow.",
+                "Stat analysis of last night's game. #sportsstats",
+                "League announced new safety guidelines for the match.",
+                "Transfer rumors: clubs interested in signing midfielder.",
+                "Pre-match press conference scheduled for Thursday."
             ]
         },
         "politics": {
             "Positive": [
-                "Highly encourage the new legislative bill focusing on green energy and sustainability. A great step forward! 🌍",
-                "Excellent diplomatic agreement reached today. Collaboration is key to solving global issues. @diplomacy",
-                "Proud to see the community leaders working together to improve public infrastructure. #progress #community",
-                "The newly elected mayor promises major investments in public transit and schools. 🚌",
-                "Historic turnout at the local elections today. Great to see democracy in action!"
+                "Support the new green energy and sustainability bill! 🌍",
+                "Diplomatic agreement reached today. Collaboration is key. @diplomacy",
+                "Proud of community leaders improving local infrastructure. #progress",
+                "New mayor promises transit and school investments. 🚌",
+                "Historic turnout at local elections today. Great!"
             ],
             "Negative": [
-                "The new policy proposals are a complete disaster. It's going to increase inflation even more. 😡 #economy #fail",
-                "Politicians are arguing again instead of passing critical aid bills. Extremely frustrating. @parliament",
-                "Corruption scandals continue to plague the administration. We need transparency and accountability! #politics",
-                "The public budget cuts to education are unacceptable. We are failing our future generations.",
-                "Protests spark across the city due to the controversial tax reforms. http://newsfeed.com/protests"
+                "New policy is a disaster. Inflation is rising. 😡 #economy",
+                "Politicians arguing instead of passing critical aid. @parliament",
+                "Corruption scandals continue to plague administration. #politics",
+                "Budget cuts to education are unacceptable.",
+                "Protests spark across the city due to tax reforms."
             ],
             "Neutral": [
-                "The senate is scheduled to debate the proposed budget amendment tomorrow morning.",
-                "A summary of the primary voting dates and polling locations. #election2026",
-                "The government spokesperson issued a official statement regarding the trade negotiations. @gov_press",
-                "Analyzing the potential economic impact of the new regulations. http://analysis.org",
-                "Local officials hold a public town hall meeting to address zoning laws."
+                "Senate debates proposed budget amendment tomorrow.",
+                "Summary of primary voting dates and polling locations. #election",
+                "Government spokesperson issued official statement. @gov_press",
+                "Analyzing economic impact of the new regulations.",
+                "Local officials hold town hall meeting on zoning."
             ]
         },
         "entertainment": {
             "Positive": [
-                "Just watched the new movie and it was an absolute masterpiece! 🎬 Outstanding acting and visuals.",
-                "The live concert last night was spectacular! The band played all their classic hits. 🎸 @rockband #music",
-                "Such an engaging and well-written season finale. Can't wait for the next season! #tvshow",
-                "This new album is on repeat! Every single track is a bop. 🎧 @singer",
-                "A heartwarming documentary that everyone should watch. Highly recommended! #cinema"
+                "New movie is an absolute masterpiece! 🎬 Must watch.",
+                "Live concert last night was spectacular! 🎸 @rockband #music",
+                "Engaging and well-written season finale! #tvshow",
+                "New album is on repeat! Every track is a bop. 🎧 @singer",
+                "Heartwarming documentary. Highly recommended! #cinema"
             ],
             "Negative": [
-                "The highly anticipated sequel was incredibly boring. A total waste of time and money. 🙄",
-                "The performance was ruined by poor sound quality and organization. Very disappointing night.",
-                "The movie plot was predictable and full of plot holes. Don't believe the hype. @moviereview #fail",
-                "The show has been cancelled after just one season. Truly disappointing news for the fans. 💔",
-                "The actors did their best, but the script was terrible. #flop"
+                "Sequel was incredibly boring. Waste of time and money. 🙄",
+                "Performance was ruined by poor sound quality.",
+                "Plot was predictable and full of holes. @moviereview #fail",
+                "Show cancelled after one season. Disappointing news. 💔",
+                "Actors did their best, but script was terrible. #flop"
             ],
             "Neutral": [
-                "The film festival announced its official lineup of selected entries. http://filmfestival.com",
-                "Interview with the lead actress discussing her role in the upcoming drama. @entertainment_weekly",
-                "A new streaming platform is set to launch next month with classic movies. #streaming",
-                "Behind-the-scenes look at the production of the historical drama.",
-                "The soundtrack for the game will be released on vinyl later this year."
+                "Film festival announced selected entries.",
+                "Interview with lead actress discussing her new role. @ent_weekly",
+                "New streaming platform launches next month. #streaming",
+                "Behind-the-scenes look at production.",
+                "Soundtrack will be released on vinyl this year."
             ]
         },
         "business": {
             "Positive": [
-                "Incredible quarterly results! Revenue increased by 25% year-over-year. Great work team! 📈 #business",
-                "Startups in the tech sector are seeing a surge in venture capital funding this month. @fintech",
-                "Very proud to announce our partnership with a leading global distributor. Exciting times ahead! 🤝",
-                "The stock market hits a record high as economic indicators show strong consumer spending.",
-                "A fantastic article on how to scale your business sustainably. http://bizgrowth.com/scaling #entrepreneur"
+                "Incredible quarterly results! Revenue up 25%. 📈 #business",
+                "Startups seeing surge in venture capital funding. @fintech",
+                "Proud to partner with global distributor. 🤝",
+                "Stock market hits record high on strong spending.",
+                "Fantastic article on how to scale your business."
             ],
             "Negative": [
-                "Layoffs announced at another major company. Worrisome signs for the job market. 📉 @biznews",
-                "The recent inflation numbers are concerning. Businesses are struggling with rising supply costs. #economy",
-                "Our supply chain is experiencing severe delays. Shipping costs have doubled. 😡",
-                "The retail chain files for bankruptcy after years of declining sales. #retailcrisis",
-                "Stock prices plummeted today following the CEO's unexpected resignation. @markets"
+                "Layoffs announced at major company. Worrisome signs. 📉 @biznews",
+                "Inflation numbers are concerning. Costs are rising. #economy",
+                "Supply chain experiencing severe delays. 😡",
+                "Retail chain files for bankruptcy after declining sales. #retail",
+                "Stock prices plummeted today after CEO resignation. @markets"
             ],
             "Neutral": [
-                "The annual shareholder meeting will be broadcast online next Wednesday. http://companyir.com",
-                "Understanding the implications of the federal reserve's latest interest rate decision. #finance",
-                "A report on the consumer spending trends in the second quarter of the fiscal year.",
-                "The corporation is opening a new logistics center in the midwest region.",
-                "Analyzing the merger proposal between the two retail giants. @biz_analyst"
+                "Annual shareholder meeting broadcast next Wednesday.",
+                "Implications of latest interest rate decision. #finance",
+                "Report on second quarter consumer spending trends.",
+                "Corporation opening new logistics center in midwest.",
+                "Analyzing merger proposal between retail giants. @biz_analyst"
             ]
         }
     }

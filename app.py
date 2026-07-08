@@ -448,6 +448,11 @@ df_table_display = df_table[columns_to_show].copy()
 # Format date column for display
 df_table_display["date"] = df_table_display["date"].dt.strftime("%Y-%m-%d %H:%M:%S")
 
+# Format original text to fit nicely in the table without overflow
+df_table_display["text"] = df_table_display["text"].apply(
+    lambda x: (x[:75] + "...") if isinstance(x, str) and len(x) > 78 else x
+)
+
 # Show table
 st.dataframe(
     df_table_display,
